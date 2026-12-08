@@ -438,6 +438,7 @@ address { font-style: normal; }
 .gallery__item { min-height: 0; }
 .gallery__item--feature { grid-row: span 2; }
 .gallery__item--extra { display: none; }
+.booking-card__season { margin-top: calc(-1 * var(--space-2)); margin-bottom: var(--space-4); font-size: var(--fs-sm); font-weight: 600; color: var(--color-accent-hover); }
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .gallery__btn {
   position: relative;

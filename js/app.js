@@ -13,7 +13,11 @@
      ("https://script.google.com/macros/s/…/exec", deployed with access "Anyone").  */
   const CONFIG = {
     inquiryEndpoint: 'https://script.google.com/macros/s/AKfycbyxHMr8cwlSbj2dsNs6NW5_rjGNxuzjCueHhAUB7hLp0jLCyFGt_cD3TeHICEisejs_/exec',
+    minNights: 4,
     maxNights: 60,
+    // Inquiries are accepted only for stays inside this window (month 1–12, day).
+    // Check-in from `start`, check-out no later than `end`, same year.
+    season: { start: [7, 1], end: [9, 30] },
     storageKey: 'floras-lang',
     map: {
       center: [36.793376, 24.574124],
@@ -117,6 +121,9 @@
       'err.past': "Check-in can't be in the past.",
       'err.order': 'Check-out must be after check-in.',
       'err.long': 'Inquiries are limited to {max} nights — message Flora for longer stays.',
+      'err.season': 'We accept inquiries for stays between 1 July and 30 September.',
+      'book.season': 'Open for stays from 1 July to 30 September · minimum 4 nights.',
+      'err.short': 'The minimum stay is {min} nights.',
       'err.send': 'Sorry, the inquiry could not be sent. Please try again, or contact Flora via Airbnb.',
 
       'modal.title': 'Thank you — inquiry sent!',
@@ -267,6 +274,9 @@
       'err.past': 'Η άφιξη δεν μπορεί να είναι σε παρελθοντική ημερομηνία.',
       'err.order': 'Η αναχώρηση πρέπει να είναι μετά την άφιξη.',
       'err.long': 'Τα ερωτήματα αφορούν έως {max} νύχτες — για μεγαλύτερη διαμονή επικοινωνήστε με τη Φλώρα.',
+      'err.season': 'Δεχόμαστε ερωτήματα για διαμονές από 1 Ιουλίου έως 30 Σεπτεμβρίου.',
+      'book.season': 'Διαθέσιμο για διαμονές από 1 Ιουλίου έως 30 Σεπτεμβρίου · ελάχιστη διαμονή 4 νύχτες.',
+      'err.short': 'Η ελάχιστη διαμονή είναι {min} νύχτες.',
       'err.send': 'Δυστυχώς το ερώτημα δεν στάλθηκε. Δοκιμάστε ξανά ή επικοινωνήστε με τη Φλώρα μέσω Airbnb.',
 
       'modal.title': 'Ευχαριστούμε — το ερώτημα στάλθηκε!',
@@ -554,18 +564,32 @@
     const submitLabel = $('span', submitBtn);
     let attempted = false;
 
-    // Keep date pickers sane: min = today, checkout min = checkin + 1
+    // Season window for a given year
+    const seasonStart = (y) => new Date(y, CONFIG.season.start[0] - 1, CONFIG.season.start[1]);
+    const seasonEnd = (y) => new Date(y, CONFIG.season.end[0] - 1, CONFIG.season.end[1]);
+    // First day a guest can check in: today, or the start of the next open season
+    function firstCheckin() {
+      const now = today();
+      const y = now.getFullYear();
+      if (now < seasonStart(y)) return seasonStart(y);
+      if (addDays(now, CONFIG.minNights) <= seasonEnd(y)) return now; // a minimum stay still fits
+      return seasonStart(y + 1);
+    }
+
+    // Keep date pickers sane: earliest = first open day, checkout min = checkin + minNights,
+    // checkout max = end of that year's season
     function linkDates(inEl, outEl) {
-      const todayISO = toISO(today());
-      inEl.min = todayISO;
-      outEl.min = toISO(addDays(today(), 1));
+      const first = firstCheckin();
+      inEl.min = toISO(first);
+      outEl.min = toISO(addDays(first, CONFIG.minNights));
       inEl.addEventListener('change', () => {
         const ci = parseISO(inEl.value);
         if (!ci) return;
-        const minOut = addDays(ci, 1);
+        const minOut = addDays(ci, CONFIG.minNights);
         outEl.min = toISO(minOut);
+        outEl.max = toISO(seasonEnd(ci.getFullYear()));
         const co = parseISO(outEl.value);
-        if (!co || co <= ci) outEl.value = toISO(minOut);
+        if (!co || co < minOut) outEl.value = toISO(minOut);
       });
     }
     linkDates(f.checkin, f.checkout);
@@ -578,9 +602,12 @@
 
       if (!ci) errors.checkin = t('err.required');
       else if (ci < today()) errors.checkin = t('err.past');
+      else if (ci < seasonStart(ci.getFullYear()) || addDays(ci, CONFIG.minNights) > seasonEnd(ci.getFullYear())) errors.checkin = t('err.season');
 
       if (!co) errors.checkout = t('err.required');
       else if (ci && co <= ci) errors.checkout = t('err.order');
+      else if (ci && nightsBetween(ci, co) < CONFIG.minNights) errors.checkout = t('err.short', { min: CONFIG.minNights });
+      else if (ci && !errors.checkin && co > seasonEnd(ci.getFullYear())) errors.checkout = t('err.season');
       else if (ci && nightsBetween(ci, co) > CONFIG.maxNights) errors.checkout = t('err.long', { max: CONFIG.maxNights });
 
       if (!onlyDates) {
@@ -646,7 +673,7 @@
         e.preventDefault();
         const qi = $('#qb-checkin').value;
         const qo = $('#qb-checkout').value;
-        if (qi) { f.checkin.value = qi; f.checkout.min = toISO(addDays(parseISO(qi) || today(), 1)); }
+        if (qi) { f.checkin.value = qi; f.checkout.min = toISO(addDays(parseISO(qi) || today(), CONFIG.minNights)); }
         if (qo) f.checkout.value = qo;
         f.guests.value = $('#qb-guests').value;
         updateSummary();
