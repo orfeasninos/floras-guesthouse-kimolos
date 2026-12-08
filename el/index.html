@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flora's Guest House · Χωριό, Κίμωλος – Κυκλαδίτικο Διαμέρισμα</title>
+  <meta name="description" content="Flora's Guest House: κυκλαδίτικο διαμέρισμα 48 m² στον πρώτο όροφο με ιδιωτικό μπαλκόνι, στο Χωριό της Κιμώλου. Έως 3 άτομα, πλήρης κουζίνα, 2 κλιματιστικά, Wi-Fi. Κλείστε απευθείας, χωρίς χρεώσεις πλατφόρμας.">
+  <meta name="theme-color" content="#1B4965">
+  <link rel="canonical" href="https://florasguesthouse.gr/el/">
+  <link rel="alternate" hreflang="en" href="https://florasguesthouse.gr/">
+  <link rel="alternate" hreflang="el" href="https://florasguesthouse.gr/el/">
+  <link rel="alternate" hreflang="x-default" href="https://florasguesthouse.gr/">
+
+  <!-- OpenGraph / social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flora's Guest House">
+  <meta property="og:title" content="Flora's Guest House · Χωριό, Κίμωλος">
+  <meta property="og:description" content="Κυκλαδίτικο σπίτι 48 m² με ιδιωτικό μπαλκόνι στην καρδιά του Χωριού, στην Κίμωλο. Στο κορυφαίο 10% των καταλυμάτων. Κλείστε απευθείας.">
+  <meta property="og:url" content="https://florasguesthouse.gr/el/">
+  <!-- SWAP: add <meta property="og:image" content="https://…/assets/images/og-image.jpg"> (1200×630) once you have photos; also add "image" to the Schema.org block below -->
+  <meta property="og:locale" content="el_GR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+
+  <!-- Leaflet (map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+
+  <link rel="stylesheet" href="/css/styles.css">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LodgingBusiness",
+    "name": "Flora's Guest House",
+    "description": "A 48 m² first-floor Cycladic apartment with a private balcony in Chorio, Kimolos. Up to 3 guests, 1 bedroom, 1 bed + 1 sofa bed, 1 bathroom.",
+    "url": "https://florasguesthouse.gr/",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Chorio",
+      "addressLocality": "Kimolos",
+      "postalCode": "840 04",
+      "addressRegion": "Cyclades",
+      "addressCountry": "GR"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": 36.793376, "longitude": 24.574124 },
+    "numberOfRooms": 1,
+    "petsAllowed": false,
+    "identifier": { "@type": "PropertyValue", "name": "AMA", "value": "00000793734" },
+    "sameAs": ["https://www.airbnb.com/rooms/36861866"],
+    "amenityFeature": [
+      { "@type": "LocationFeatureSpecification", "name": "Full kitchen", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Air conditioning (2 units)", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Free Wi-Fi", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "In-unit washer", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "32\" HDTV", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Private balcony", "value": true },
+      { "@type": "LocationFeatureSpecification", "name": "Free street parking", "value": true }
+    ]
+  }
+  </script>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- ============ SVG icon sprite (referenced via <use href="#i-…">) ============ -->
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path d="M15.5 5a3 3 0 0 1 0 6M17.5 14.6c2 .6 3.2 2.2 3.5 4.9"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M5 21V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5V21M3 21h18"/><circle cx="15.5" cy="12" r=".9"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3.5A2.5 2.5 0 0 0 18.5 9H11v6"/><circle cx="7" cy="11.5" r="2"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10.5 8v4M14.5 8v3M18.5 8v4"/></symbol>
+    <symbol id="i-shower" viewBox="0 0 24 24"><path d="M4 21V7a4 4 0 0 1 4-4h0a4 4 0 0 1 4 4"/><path d="M8.5 9h7a3.5 3.5 0 0 0-7 0z"/><path d="M10 13v1M12 13v2M14 13v1M10 17v1M12 18v1M14 17v1"/></symbol>
+    <symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 20h5v-5h5v-5h5V5h3"/></symbol>
+    <symbol id="i-kitchen" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M4 9h16M8 6h.01M11 6h.01"/><rect x="7.5" y="12" width="9" height="6" rx="1"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4.5L12 6.5l2.5-2M9.5 19.5L12 17.5l2.5 2"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r=".9"/></symbol>
+    <symbol id="i-washer" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="13.5" r="4.5"/><path d="M4 6.5h16M7.5 4.5h.01M10 4.5h.01"/></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="12.5" rx="1.5"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-balcony" viewBox="0 0 24 24"><path d="M7 12V5.5a5 5 0 0 1 10 0V12M12 .5v11.5"/><path d="M3 12h18M4 12v9M8 12v9M12 12v9M16 12v9M20 12v9M3 21h18"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M9.5 16.5v-9h3.2a2.8 2.8 0 0 1 0 5.6H9.5"/></symbol>
+    <symbol id="i-ferry" viewBox="0 0 24 24"><path d="M3 15l1.8 4h14.4L21 15H3z"/><path d="M6 15v-4h12v4M9 11V7.5h6V11M12 7.5V4"/><path d="M2 21.5c1.7 0 1.7-1 3.3-1s1.7 1 3.4 1 1.7-1 3.3-1 1.7 1 3.3 1 1.7-1 3.4-1 1.6 1 3.3 1"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-castle" viewBox="0 0 24 24"><path d="M4 21V8h3v2h2.5V8h5v2H17V8h3v13H4z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c1.7 0 1.7-1.5 3.3-1.5S7 9 8.7 9s1.7-1.5 3.3-1.5S13.7 9 15.3 9s1.7-1.5 3.4-1.5S20.3 9 22 9M2 14c1.7 0 1.7-1.5 3.3-1.5S7 14 8.7 14s1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5S20.3 14 22 14M2 19c1.7 0 1.7-1.5 3.3-1.5S7 19 8.7 19s1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5S20.3 19 22 19"/></symbol>
+    <symbol id="i-rock" viewBox="0 0 24 24"><path d="M3 10c0-3 4-5.5 9-5.5s9 2.5 9 5.5c0 1.2-1.5 1.8-4 1.8H7c-2.5 0-4-.6-4-1.8z"/><path d="M10 11.8l-.6 5.7M14 11.8l.6 5.7M3 21h18M6 21l3.4-3.5h5.2L18 21"/></symbol>
+    <symbol id="i-square" viewBox="0 0 24 24"><path d="M3 21h18M5 21V11l7-6 7 6v10"/><path d="M9.5 21v-5h5v5"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Μετάβαση στο περιεχόμενο</a>
+
+  <!-- ===================================================== HEADER / NAV -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="Flora's Guest House – αρχική">
+        <span class="brand__name">Flora's Guest House</span>
+        <span class="brand__place">· Κίμωλος</span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="Primary">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="#house">Το Σπίτι</a></li>
+          <li><a class="nav__link" href="#amenities">Παροχές</a></li>
+          <li><a class="nav__link" href="#location">Τοποθεσία</a></li>
+        </ul>
+        <a class="btn btn--primary nav__drawer-cta" href="#booking">Άμεση Κράτηση</a>
+      </nav>
+
+      <div class="site-header__actions">
+        <div class="lang-toggle" role="group" aria-label="Γλώσσα">
+          <a class="lang-toggle__btn" href="/" hreflang="en" lang="en">EN</a>
+          <a class="lang-toggle__btn" href="/el/" hreflang="el" lang="el" aria-current="page">ΕΛ</a>
+        </div>
+        <a class="btn btn--primary site-header__cta" href="#booking">Άμεση Κράτηση</a>
+        <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false"
+                aria-label="Άνοιγμα μενού">
+          <svg class="icon nav-toggle__open" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon nav-toggle__close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================================================== HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media">
+        <!-- SWAP: replace with a landscape hero photo (~1920px wide) when available -->
+        <img class="hero__img hero__img--facade"
+             src="/assets/images/facade.avif" width="1440" height="1920" fetchpriority="high"
+             alt="Η λευκή πρόσοψη του Flora's Guest House με το μπλε μπαλκόνι και τα παραθυρόφυλλα"
+            >
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <div class="container hero__content">
+        <p class="badge badge--light">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg>
+          <span>Στο κορυφαίο 10% · Χωριό, Κίμωλος</span>
+        </p>
+        <h1 class="hero__title" id="hero-title">Ένα ήσυχο κυκλαδίτικο σπίτι στην καρδιά του Χωριού</h1>
+        <p class="hero__subtitle">Διαμέρισμα 48 m² στον πρώτο όροφο με ιδιωτικό μπαλκόνι πάνω από τα ασβεστωμένα σοκάκια — λίγα βήματα από τις ταβέρνες, το Κάστρο και τον δρόμο για το λιμάνι.</p>
+
+        <!-- Quick Availability Bar -->
+        <form class="quick-bar" id="quick-bar" novalidate aria-label="Γρήγορος έλεγχος διαθεσιμότητας">
+          <div class="quick-bar__field">
+            <label class="quick-bar__label" for="qb-checkin">Άφιξη</label>
+            <input class="quick-bar__input" type="date" id="qb-checkin" name="checkin">
+          </div>
+          <div class="quick-bar__field">
+            <label class="quick-bar__label" for="qb-checkout">Αναχώρηση</label>
+            <input class="quick-bar__input" type="date" id="qb-checkout" name="checkout">
+          </div>
+          <div class="quick-bar__field quick-bar__field--guests">
+            <label class="quick-bar__label" for="qb-guests">Επισκέπτες</label>
+            <select class="quick-bar__input" id="qb-guests" name="guests">
+              <option value="1">1 επισκέπτης</option>
+              <option value="2" selected>2 επισκέπτες</option>
+              <option value="3">3 επισκέπτες</option>
+            </select>
+          </div>
+          <button class="btn btn--accent quick-bar__submit" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+            <span>Έλεγχος Διαθεσιμότητας</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================== GALLERY -->
+    <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Φωτογραφίες</p>
+          <h2 class="section__title" id="gallery-title">Το σπίτι της Φλώρας</h2>
+        </div>
+
+        <!--
+          PHOTOS: files live in assets/images/. To swap one, change its <img src> and `data-full`
+          (the version shown in the lightbox; it can be the same file).
+          The first tile is the large one. The last tile (--extra) is hidden in the grid and only
+          appears when browsing the lightbox.
+        -->
+        <ul class="gallery__grid" role="list">
+          <li class="gallery__item gallery__item--feature">
+            <button class="gallery__btn" type="button" data-gallery-index="0"
+                    data-full="/assets/images/bedroom.avif"
+                    data-caption-key="cap.bedroom">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1080"
+                   src="/assets/images/bedroom.avif"
+                   alt="Υπνοδωμάτιο">
+              <span class="gallery__caption">Υπνοδωμάτιο</span>
+            </button>
+          </li>
+          <li class="gallery__item">
+            <button class="gallery__btn" type="button" data-gallery-index="1"
+                    data-full="/assets/images/living-room.avif"
+                    data-caption-key="cap.living">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
+                   src="/assets/images/living-room.avif"
+                   alt="Σαλόνι">
+              <span class="gallery__caption">Σαλόνι</span>
+            </button>
+          </li>
+          <li class="gallery__item">
+            <button class="gallery__btn" type="button" data-gallery-index="2"
+                    data-full="/assets/images/kitchen.avif"
+                    data-caption-key="cap.kitchen">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1080"
+                   src="/assets/images/kitchen.avif"
+                   alt="Πλήρως εξοπλισμένη κουζίνα">
+              <span class="gallery__caption">Πλήρως εξοπλισμένη κουζίνα</span>
+            </button>
+          </li>
+          <li class="gallery__item">
+            <button class="gallery__btn" type="button" data-gallery-index="3"
+                    data-full="/assets/images/bathroom.avif"
+                    data-caption-key="cap.bath">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
+                   src="/assets/images/bathroom.avif"
+                   alt="Μπάνιο με ντουζιέρα">
+              <span class="gallery__caption">Μπάνιο με ντουζιέρα</span>
+            </button>
+          </li>
+          <li class="gallery__item">
+            <button class="gallery__btn" type="button" data-gallery-index="4"
+                    data-full="/assets/images/house-alley.avif"
+                    data-caption-key="cap.house">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
+                   src="/assets/images/house-alley.avif"
+                   alt="Το σπίτι σε σοκάκι του Χωριού">
+              <span class="gallery__caption">Το σπίτι σε σοκάκι του Χωριού</span>
+            </button>
+          </li>
+          <li class="gallery__item gallery__item--extra">
+            <button class="gallery__btn" type="button" data-gallery-index="5"
+                    data-full="/assets/images/sofa-bed.avif"
+                    data-caption-key="cap.sofabed">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
+                   src="/assets/images/sofa-bed.avif"
+                   alt="Καναπές-κρεβάτι για τρίτο επισκέπτη">
+              <span class="gallery__caption">Καναπές-κρεβάτι για τρίτο επισκέπτη</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== OVERVIEW + BOOKING -->
+    <section class="section section--sand overview" id="house" aria-labelledby="house-title">
+      <div class="container overview__grid">
+
+        <div class="overview__main">
+          <p class="eyebrow">Το Σπίτι</p>
+          <h2 class="section__title" id="house-title">Αυθεντική νησιώτικη ζωή, έναν όροφο πάνω από τα σοκάκια του Χωριού</h2>
+
+          <ul class="pills" role="list">
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg><span>3 Επισκέπτες</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-door"/></svg><span>1 Υπνοδωμάτιο</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-bed"/></svg><span>1 Κρεβάτι + Καναπές-κρεβάτι</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shower"/></svg><span>1 Μπάνιο</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-ruler"/></svg><span>48 m²</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-stairs"/></svg><span>1ος όροφος</span></li>
+          </ul>
+
+          <div class="prose">
+            <p>Το Flora's Guest House είναι ένα φωτεινό διαμέρισμα 48 m² στον πρώτο όροφο ενός παραδοσιακού σπιτιού στο Χωριό, την ασβεστωμένη πρωτεύουσα της Κιμώλου. Οι χοντροί κυκλαδίτικοι τοίχοι το κρατούν δροσερό το καλοκαίρι, και το ιδιωτικό μπαλκόνι ανοίγει σε ήσυχα σοκάκια όπου η ζωή κυλά ακόμα με νησιώτικο ρυθμό.</p>
+            <p>Μέσα θα βρείτε υπνοδωμάτιο, επιπλέον καναπέ-κρεβάτι ώστε να φιλοξενούνται έως τρία άτομα, πλήρη κουζίνα για χαλαρά πρωινά με τοπικά προϊόντα, μπάνιο με ντουζιέρα, δύο κλιματιστικά και γρήγορο Wi-Fi. Όλα τα υπόλοιπα — οι ταβέρνες, τα καφέ, η πλατεία του χωριού — είναι λίγα βήματα μακριά.</p>
+          </div>
+
+          <h3 class="subheading">Γιατί το αγαπούν οι επισκέπτες</h3>
+          <ul class="highlights" role="list">
+            <li class="highlight-card">
+              <span class="highlight-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
+              <h4 class="highlight-card__title">Στο κορυφαίο 10% των καταλυμάτων</h4>
+              <p class="highlight-card__text">Αναγνωρισμένο για την ικανοποίηση των επισκεπτών, την καθαριότητα και την αξιοπιστία.</p>
+            </li>
+            <li class="highlight-card">
+              <span class="highlight-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+              <h4 class="highlight-card__title">Στην καρδιά του Χωριού</h4>
+              <p class="highlight-card__text">Με τα πόδια σε ταβέρνες, καφέ και την κεντρική πλατεία, με εύκολη πρόσβαση στο λιμάνι.</p>
+            </li>
+            <li class="highlight-card">
+              <span class="highlight-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
+              <h4 class="highlight-card__title">Ιδιωτικό μπαλκόνι με θέα στο χωριό</h4>
+              <p class="highlight-card__text">Ιδανικό για πρωινό καφέ ή βραδινό ποτό με θέα στα παραδοσιακά κυκλαδίτικα σοκάκια.</p>
+            </li>
+            <li class="highlight-card">
+              <span class="highlight-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
+              <h4 class="highlight-card__title">Ζεστή τοπική φιλοξενία</h4>
+              <p class="highlight-card__text">Μια πρόθυμη οικοδέσποινα που μοιράζεται τις καλύτερες συμβουλές για το νησί και σας κάνει να νιώθετε σαν στο σπίτι σας.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Booking & Direct Inquiry Card -->
+        <aside class="overview__aside" id="booking" aria-labelledby="booking-title">
+          <div class="booking-card">
+            <div class="booking-card__head">
+              <h2 class="booking-card__title" id="booking-title">Κλείστε τη διαμονή σας</h2>
+              <span class="badge badge--accent">
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>
+                <span>Χωρίς χρεώσεις πλατφόρμας</span>
+              </span>
+            </div>
+            <p class="booking-card__intro">Στείλτε απευθείας ερώτημα στη Φλώρα και θα σας απαντήσει προσωπικά για διαθεσιμότητα και την καλύτερη τιμή.</p>
+            <p class="booking-card__season" id="bf-season"></p>
+
+            <form class="booking-form" id="booking-form" novalidate>
+              <div class="booking-form__dates">
+                <div class="field">
+                  <label class="field__label" for="bf-checkin">Άφιξη</label>
+                  <input class="field__input" type="date" id="bf-checkin" name="checkin" required aria-describedby="bf-checkin-err">
+                  <p class="field__error" id="bf-checkin-err" aria-live="polite"></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="bf-checkout">Αναχώρηση</label>
+                  <input class="field__input" type="date" id="bf-checkout" name="checkout" required aria-describedby="bf-checkout-err">
+                  <p class="field__error" id="bf-checkout-err" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="bf-guests">Επισκέπτες</label>
+                <select class="field__input" id="bf-guests" name="guests" required>
+                  <option value="1">1 επισκέπτης</option>
+                  <option value="2" selected>2 επισκέπτες</option>
+                  <option value="3">3 επισκέπτες</option>
+                </select>
+              </div>
+              <p class="booking-form__summary" id="bf-summary" aria-live="polite"></p>
+              <div class="field">
+                <label class="field__label" for="bf-name">Ονοματεπώνυμο</label>
+                <input class="field__input" type="text" id="bf-name" name="name" autocomplete="name" required aria-describedby="bf-name-err">
+                <p class="field__error" id="bf-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="bf-email">Email</label>
+                <input class="field__input" type="email" id="bf-email" name="email" autocomplete="email" required aria-describedby="bf-email-err">
+                <p class="field__error" id="bf-email-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="bf-message">Μήνυμα (προαιρετικό)</label>
+                <textarea class="field__input field__input--textarea" id="bf-message" name="message" rows="3"
+                          placeholder="Πλοίο άφιξης, ερωτήσεις, ειδικά αιτήματα…"></textarea>
+              </div>
+              <!-- Honeypot: hidden from people, bots fill it in and get rejected -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="bf-website">Website</label>
+                <input type="text" id="bf-website" name="website_hp" tabindex="-1" autocomplete="off">
+              </div>
+              <p class="booking-form__status" id="bf-status" role="alert"></p>
+              <button class="btn btn--primary btn--block" type="submit" id="bf-submit">
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                <span>Αποστολή Ερωτήματος</span>
+              </button>
+            </form>
+
+            <div class="booking-card__divider"><span>ή</span></div>
+
+            <a class="btn btn--outline btn--block" href="https://www.airbnb.com/rooms/36861866" target="_blank" rel="noopener noreferrer">
+              <span>Δείτε &amp; Κλείστε στο Airbnb</span>
+              <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>
+            </a>
+            <p class="booking-card__note">Το ερώτημα δεν αποτελεί επιβεβαιωμένη κράτηση μέχρι να απαντήσει η Φλώρα.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================== AMENITIES -->
+    <section class="section amenities" id="amenities" aria-labelledby="amenities-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Παροχές</p>
+          <h2 class="section__title" id="amenities-title">Ό,τι χρειάζεστε για χαλαρές διακοπές στο νησί</h2>
+        </div>
+        <ul class="amenities__grid" role="list">
+          <li class="amenity">
+            <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-snow"/></svg></span>
+            <div><h3 class="amenity__title">2 Κλιματιστικά</h3><p class="amenity__text">Δροσιά όλο το κυκλαδίτικο καλοκαίρι</p></div>
+          </li>
+          <li class="amenity">
+            <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-kitchen"/></svg></span>
+            <div><h3 class="amenity__title">Πλήρης Κουζίνα</h3><p class="amenity__text">Ψυγείο &amp; ηλεκτρική κουζίνα</p></div>
+          </li>
+          <li class="amenity">
+            <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-washer"/></svg></span>
+            <div><h3 class="amenity__title">Δωρεάν Πλυντήριο Ρούχων</h3><p class="amenity__text">Ταξιδέψτε ελαφριά, μείνετε περισσότερο</p></div>
+          </li>
+          <li class="amenity">
+            <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-wifi"/></svg></span>
+            <div><h3 class="amenity__title">Δωρεάν Γρήγορο Wi-Fi</h3><p class="amenity__text">Για streaming, δουλειά ή την αυριανή παραλία</p></div>
+          </li>
+          <li class="amenity">
+            <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-balcony"/></svg></span>
+            <div><h3 class="amenity__title">Ιδιωτικό Μπαλκόνι</h3><p class="amenity__text">Θέα στο Χωριό</p></div>
+          </li>
+          <li class="amenity">
+            <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-tv"/></svg></span>
+            <div><h3 class="amenity__title">Τηλεόραση HD 32"</h3><p class="amenity__text">Για ήσυχα βράδια στο σπίτι</p></div>
+          </li>
+          <li class="amenity">
+            <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-parking"/></svg></span>
+            <div><h3 class="amenity__title">Δωρεάν Στάθμευση</h3><p class="amenity__text">Στον δρόμο, κοντά στο σπίτι</p></div>
+          </li>
+          <li class="amenity">
+            <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-shower"/></svg></span>
+            <div><h3 class="amenity__title">Μπάνιο με Ντουζιέρα</h3><p class="amenity__text">Ιδιωτικό WC με ντουζιέρα</p></div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== LOCATION -->
+    <section class="section section--sand location" id="location" aria-labelledby="location-title">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">Τοποθεσία</p>
+          <h2 class="section__title" id="location-title">Εξερευνώντας την Κίμωλο από το Χωριό</h2>
+          <p class="section__lead">Η Κίμωλος είναι ένα μικρό, ήρεμο νησί απέναντι από τη Μήλο, με πλοίο στο λιμάνι της Ψάθης ή με το σύντομο πέρασμα από την Πολλώνια. Από το σπίτι πηγαίνετε παντού στο Χωριό με τα πόδια, ενώ οι παραλίες του νησιού απέχουν λίγα λεπτά με το αυτοκίνητο ή μια όμορφη πεζοπορία.</p>
+        </div>
+
+        <div class="location__grid">
+          <div class="location__map-wrap">
+            <div class="location__map" id="map" role="region" aria-label="Χάρτης του Χωριού, Κίμωλος">
+              <p class="location__map-fallback">Φόρτωση χάρτη…</p>
+            </div>
+          </div>
+
+          <ul class="places" role="list">
+            <li>
+              <button class="place" type="button" data-place="square">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-square"/></svg></span>
+                <span class="place__name">Πλατεία Χωριού</span>
+                <span class="place__dist">2΄ με τα πόδια</span>
+              </button>
+            </li>
+            <li>
+              <button class="place" type="button" data-place="kastro">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-castle"/></svg></span>
+                <span class="place__name">Μεσαιωνικό Κάστρο</span>
+                <span class="place__dist">3΄ με τα πόδια</span>
+              </button>
+            </li>
+            <li>
+              <button class="place" type="button" data-place="psathi">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-ferry"/></svg></span>
+                <span class="place__name">Λιμάνι Ψάθης</span>
+                <span class="place__dist">~1 χλμ. · 15΄ με τα πόδια</span>
+              </button>
+            </li>
+            <li>
+              <button class="place" type="button" data-place="aliki">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+                <span class="place__name">Παραλία Αλυκή</span>
+                <span class="place__dist">~3 χλμ. · 6΄ με αυτοκίνητο</span>
+              </button>
+            </li>
+            <li>
+              <button class="place" type="button" data-place="bonatsa">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+                <span class="place__name">Παραλία Μπονάτσα</span>
+                <span class="place__dist">~4 χλμ. · 8΄ με αυτοκίνητο</span>
+              </button>
+            </li>
+            <li>
+              <button class="place" type="button" data-place="prassa">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+                <span class="place__name">Παραλία Πράσσα</span>
+                <span class="place__dist">~6 χλμ. · 12΄ με αυτοκίνητο</span>
+              </button>
+            </li>
+            <li>
+              <button class="place" type="button" data-place="skiadi">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-rock"/></svg></span>
+                <span class="place__name">Βράχος Σκιάδι</span>
+                <span class="place__dist">~3,5 χλμ. · ~1 ώρα πεζοπορία</span>
+              </button>
+            </li>
+            <li class="places__note">Οι αποστάσεις και οι χρόνοι είναι κατά προσέγγιση.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== HOST -->
+    <section class="section host" id="host" aria-labelledby="host-title">
+      <div class="container">
+        <article class="host-card">
+          <div class="host-card__body">
+            <p class="eyebrow">Η οικοδέσποινά σας</p>
+            <h2 class="section__title" id="host-title">Γνωρίστε τη Φλώρα Νίνου</h2>
+            <p class="host-card__bio">Η Φλώρα καλωσορίζει επισκέπτες στο Χωριό εδώ και πάνω από επτά χρόνια. Θα σας υποδεχτεί θερμά και θα σας προτείνει τις πιο ήσυχες παραλίες και τις καλύτερες ταβέρνες.</p>
+            <ul class="host-card__facts" role="list">
+              <li class="host-fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>7+ χρόνια φιλοξενίας</span></li>
+              <li class="host-fact"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Στο κορυφαίο 10% των καταλυμάτων</span></li>            </ul>
+            <div class="host-card__actions">
+              <a class="btn btn--primary" href="#booking" data-contact-host>
+                <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                <span>Μήνυμα στη Φλώρα</span>
+              </a>
+              <a class="btn btn--outline" href="https://www.airbnb.com/rooms/36861866" target="_blank" rel="noopener noreferrer">
+                <span>Επικοινωνία μέσω Airbnb</span>
+                <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================== FOOTER -->
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Flora's Guest House</p>
+        <p class="site-footer__text">Ένα κυκλαδίτικο σπίτι στο Χωριό της Κιμώλου.</p>
+        <address class="site-footer__address">Χωριό, Κίμωλος 840 04, Κυκλάδες</address>
+      </div>
+      <nav class="site-footer__col" aria-label="Υποσέλιδο">
+        <p class="site-footer__heading">Περιήγηση</p>
+        <ul class="site-footer__links" role="list">
+          <li><a href="#house">Το Σπίτι</a></li>
+          <li><a href="#amenities">Παροχές</a></li>
+          <li><a href="#location">Τοποθεσία</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__col">
+        <p class="site-footer__heading">Κράτηση</p>
+        <ul class="site-footer__links" role="list">
+          <li><a href="#booking">Άμεση Κράτηση</a></li>
+          <li><a href="https://www.airbnb.com/rooms/36861866" target="_blank" rel="noopener noreferrer">Καταχώριση στο Airbnb</a></li>
+        </ul>
+      </div>
+      <div class="site-footer__col">
+        <p class="site-footer__heading">Αριθμός Μητρώου</p>
+        <p class="site-footer__text"><span>ΑΜΑ</span>: 00000793734</p>
+      </div>
+    </div>
+    <div class="container site-footer__bottom">
+      <p>© <span id="year">2026</span> Flora's Guest House · <a href="/el/privacy.html">Πολιτική Απορρήτου</a></p>
+      <p class="site-footer__credit"><span>Σχεδιασμός &amp; υλοποίηση από</span> <a href="https://aegeanwebservices.com" target="_blank" rel="noopener">Aegean Web Services</a></p>
+    </div>
+  </footer>
+
+  <!-- ===================================================== LIGHTBOX -->
+  <dialog class="lightbox" id="lightbox" aria-label="Συλλογή φωτογραφιών">
+    <div class="lightbox__inner">
+      <button class="lightbox__close" type="button" data-lb-close aria-label="Κλείσιμο">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Προηγούμενη φωτογραφία">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-left"/></svg>
+      </button>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" id="lightbox-img" src="data:," alt="">
+        <figcaption class="lightbox__caption">
+          <span id="lightbox-caption"></span>
+          <span class="lightbox__counter" id="lightbox-counter"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Επόμενη φωτογραφία">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-right"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- ===================================================== CONFIRMATION MODAL -->
+  <dialog class="modal" id="confirm-modal" aria-labelledby="confirm-title">
+    <div class="modal__body">
+      <span class="modal__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-check"/></svg></span>
+      <h2 class="modal__title" id="confirm-title">Ευχαριστούμε — το ερώτημα στάλθηκε!</h2>
+      <p class="modal__text" id="confirm-text"></p>
+      <dl class="modal__summary">
+        <div><dt>Άφιξη</dt><dd id="cm-checkin"></dd></div>
+        <div><dt>Αναχώρηση</dt><dd id="cm-checkout"></dd></div>
+        <div><dt>Νύχτες</dt><dd id="cm-nights"></dd></div>
+        <div><dt>Επισκέπτες</dt><dd id="cm-guests"></dd></div>
+      </dl>
+      <form method="dialog">
+        <button class="btn btn--primary btn--block" type="submit">Κλείσιμο</button>
+      </form>
+    </div>
+  </dialog>
+
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Current photos are temporary (to be replaced with a professional shoot).
 To swap one, drop the new file here and update the matching `src` / `data-full`
-attributes in `index.html`.
+attributes in both `index.html` and `el/index.html`.
 
 | Slot                         | File               | Notes                                  |
 |------------------------------|--------------------|----------------------------------------|

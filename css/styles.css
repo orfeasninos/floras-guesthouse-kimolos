@@ -315,6 +315,10 @@ address { font-style: normal; }
   border-radius: var(--radius-pill);
 }
 .lang-toggle__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   min-width: 40px;
   min-height: 32px;
   padding: 0 0.6rem;
@@ -327,7 +331,8 @@ address { font-style: normal; }
   letter-spacing: 0.04em;
   transition: background-color 0.2s var(--ease), color 0.2s var(--ease);
 }
-.lang-toggle__btn[aria-pressed="true"] { background: var(--color-primary); color: var(--text-inverse); }
+.lang-toggle__btn:hover { color: var(--color-primary); }
+.lang-toggle__btn[aria-current="page"] { background: var(--color-primary); color: var(--text-inverse); }
 
 .nav-toggle {
   display: none;
@@ -991,9 +996,6 @@ dialog[open]::backdrop { animation: fade-in 0.28s var(--ease); }
 }
 
 /* Legal pages (privacy.html) ------------------------------------------------ */
-html[lang="en"] .legal-page [lang="el"]:not(.lang-toggle__btn),
-html[lang="el"] .legal-page [lang="en"]:not(.lang-toggle__btn) { display: none; }
-
 .legal { max-width: 46rem; }
 .legal article { display: grid; gap: var(--space-4); color: var(--text-muted); font-size: 1.0625rem; }
 .legal h1 { margin-top: var(--space-2); }

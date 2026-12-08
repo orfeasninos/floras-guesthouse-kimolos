@@ -7,6 +7,9 @@
   <meta name="description" content="Flora's Guest House: a 48 m² first-floor Cycladic apartment with private balcony in Chorio, Kimolos. Up to 3 guests, full kitchen, 2 A/C, Wi-Fi. Book direct with zero platform fees.">
   <meta name="theme-color" content="#1B4965">
   <link rel="canonical" href="https://florasguesthouse.gr/">
+  <link rel="alternate" hreflang="en" href="https://florasguesthouse.gr/">
+  <link rel="alternate" hreflang="el" href="https://florasguesthouse.gr/el/">
+  <link rel="alternate" hreflang="x-default" href="https://florasguesthouse.gr/">
 
   <!-- OpenGraph / social sharing -->
   <meta property="og:type" content="website">
@@ -28,7 +31,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/styles.css">
 
   <!-- Schema.org structured data -->
   <script type="application/ld+json">
@@ -65,7 +68,7 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
-  <script src="js/app.js" defer></script>
+  <script src="/js/app.js" defer></script>
 </head>
 <body>
 
@@ -103,33 +106,33 @@
     <symbol id="i-square" viewBox="0 0 24 24"><path d="M3 21h18M5 21V11l7-6 7 6v10"/><path d="M9.5 21v-5h5v5"/></symbol>
   </svg>
 
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ===================================================== HEADER / NAV -->
   <header class="site-header" id="top">
     <div class="container site-header__inner">
       <a class="brand" href="#top" aria-label="Flora's Guest House – home">
         <span class="brand__name">Flora's Guest House</span>
-        <span class="brand__place" data-i18n="brand.place">· Kimolos</span>
+        <span class="brand__place">· Kimolos</span>
       </a>
 
       <nav class="nav" id="site-nav" aria-label="Primary">
         <ul class="nav__list">
-          <li><a class="nav__link" href="#house" data-i18n="nav.house">The House</a></li>
-          <li><a class="nav__link" href="#amenities" data-i18n="nav.amenities">Amenities</a></li>
-          <li><a class="nav__link" href="#location" data-i18n="nav.location">Location</a></li>
+          <li><a class="nav__link" href="#house">The House</a></li>
+          <li><a class="nav__link" href="#amenities">Amenities</a></li>
+          <li><a class="nav__link" href="#location">Location</a></li>
         </ul>
-        <a class="btn btn--primary nav__drawer-cta" href="#booking" data-i18n="nav.book">Book Direct</a>
+        <a class="btn btn--primary nav__drawer-cta" href="#booking">Book Direct</a>
       </nav>
 
       <div class="site-header__actions">
         <div class="lang-toggle" role="group" aria-label="Language">
-          <button class="lang-toggle__btn" type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
-          <button class="lang-toggle__btn" type="button" data-lang="el" aria-pressed="false" lang="el">ΕΛ</button>
+          <a class="lang-toggle__btn" href="/" hreflang="en" lang="en" aria-current="page">EN</a>
+          <a class="lang-toggle__btn" href="/el/" hreflang="el" lang="el">ΕΛ</a>
         </div>
-        <a class="btn btn--primary site-header__cta" href="#booking" data-i18n="nav.book">Book Direct</a>
+        <a class="btn btn--primary site-header__cta" href="#booking">Book Direct</a>
         <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false"
-                data-i18n-attr="aria-label:nav.open" aria-label="Open menu">
+                aria-label="Open menu">
           <svg class="icon nav-toggle__open" aria-hidden="true"><use href="#i-menu"/></svg>
           <svg class="icon nav-toggle__close" aria-hidden="true"><use href="#i-close"/></svg>
         </button>
@@ -144,41 +147,41 @@
       <div class="hero__media">
         <!-- SWAP: replace with a landscape hero photo (~1920px wide) when available -->
         <img class="hero__img hero__img--facade"
-             src="assets/images/facade.avif" width="1440" height="1920" fetchpriority="high"
+             src="/assets/images/facade.avif" width="1440" height="1920" fetchpriority="high"
              alt="The white facade of Flora's Guest House with its blue balcony and shutters"
-             data-i18n-attr="alt:hero.alt">
+            >
       </div>
       <div class="hero__overlay" aria-hidden="true"></div>
 
       <div class="container hero__content">
         <p class="badge badge--light">
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-star"/></svg>
-          <span data-i18n="hero.badge">Top 10% Guest Favorite · Chorio, Kimolos</span>
+          <span>Top 10% Guest Favorite · Chorio, Kimolos</span>
         </p>
-        <h1 class="hero__title" id="hero-title" data-i18n="hero.title">A quiet Cycladic home in the heart of Chorio</h1>
-        <p class="hero__subtitle" data-i18n="hero.subtitle">A 48 m² first-floor apartment with a private balcony over whitewashed alleys — steps from the tavernas, the Kastro and the road down to the port.</p>
+        <h1 class="hero__title" id="hero-title">A quiet Cycladic home in the heart of Chorio</h1>
+        <p class="hero__subtitle">A 48 m² first-floor apartment with a private balcony over whitewashed alleys — steps from the tavernas, the Kastro and the road down to the port.</p>
 
         <!-- Quick Availability Bar -->
-        <form class="quick-bar" id="quick-bar" novalidate aria-label="Quick availability" data-i18n-attr="aria-label:avail.label">
+        <form class="quick-bar" id="quick-bar" novalidate aria-label="Quick availability">
           <div class="quick-bar__field">
-            <label class="quick-bar__label" for="qb-checkin" data-i18n="field.checkin">Check-in</label>
+            <label class="quick-bar__label" for="qb-checkin">Check-in</label>
             <input class="quick-bar__input" type="date" id="qb-checkin" name="checkin">
           </div>
           <div class="quick-bar__field">
-            <label class="quick-bar__label" for="qb-checkout" data-i18n="field.checkout">Check-out</label>
+            <label class="quick-bar__label" for="qb-checkout">Check-out</label>
             <input class="quick-bar__input" type="date" id="qb-checkout" name="checkout">
           </div>
           <div class="quick-bar__field quick-bar__field--guests">
-            <label class="quick-bar__label" for="qb-guests" data-i18n="field.guests">Guests</label>
+            <label class="quick-bar__label" for="qb-guests">Guests</label>
             <select class="quick-bar__input" id="qb-guests" name="guests">
-              <option value="1" data-i18n="guests.1">1 guest</option>
-              <option value="2" selected data-i18n="guests.2">2 guests</option>
-              <option value="3" data-i18n="guests.3">3 guests</option>
+              <option value="1">1 guest</option>
+              <option value="2" selected>2 guests</option>
+              <option value="3">3 guests</option>
             </select>
           </div>
           <button class="btn btn--accent quick-bar__submit" type="submit">
             <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-            <span data-i18n="avail.submit">Check Availability</span>
+            <span>Check Availability</span>
           </button>
         </form>
       </div>
@@ -188,8 +191,8 @@
     <section class="section gallery" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow" data-i18n="gallery.eyebrow">Gallery</p>
-          <h2 class="section__title" id="gallery-title" data-i18n="gallery.title">Inside Flora's Guesthouse</h2>
+          <p class="eyebrow">Gallery</p>
+          <h2 class="section__title" id="gallery-title">Inside Flora's Guesthouse</h2>
         </div>
 
         <!--
@@ -201,62 +204,62 @@
         <ul class="gallery__grid" role="list">
           <li class="gallery__item gallery__item--feature">
             <button class="gallery__btn" type="button" data-gallery-index="0"
-                    data-full="assets/images/bedroom.avif"
+                    data-full="/assets/images/bedroom.avif"
                     data-caption-key="cap.bedroom">
               <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1080"
-                   src="assets/images/bedroom.avif"
-                   alt="Bedroom with double bed" data-i18n-attr="alt:cap.bedroom">
-              <span class="gallery__caption" data-i18n="cap.bedroom">Bedroom with double bed</span>
+                   src="/assets/images/bedroom.avif"
+                   alt="Bedroom">
+              <span class="gallery__caption">Bedroom</span>
             </button>
           </li>
           <li class="gallery__item">
             <button class="gallery__btn" type="button" data-gallery-index="1"
-                    data-full="assets/images/living-room.avif"
+                    data-full="/assets/images/living-room.avif"
                     data-caption-key="cap.living">
               <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
-                   src="assets/images/living-room.avif"
-                   alt="Living room with sofa" data-i18n-attr="alt:cap.living">
-              <span class="gallery__caption" data-i18n="cap.living">Living room with sofa</span>
+                   src="/assets/images/living-room.avif"
+                   alt="Living room">
+              <span class="gallery__caption">Living room</span>
             </button>
           </li>
           <li class="gallery__item">
             <button class="gallery__btn" type="button" data-gallery-index="2"
-                    data-full="assets/images/kitchen.avif"
+                    data-full="/assets/images/kitchen.avif"
                     data-caption-key="cap.kitchen">
               <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1080"
-                   src="assets/images/kitchen.avif"
-                   alt="Fully equipped kitchen" data-i18n-attr="alt:cap.kitchen">
-              <span class="gallery__caption" data-i18n="cap.kitchen">Fully equipped kitchen</span>
+                   src="/assets/images/kitchen.avif"
+                   alt="Fully equipped kitchen">
+              <span class="gallery__caption">Fully equipped kitchen</span>
             </button>
           </li>
           <li class="gallery__item">
             <button class="gallery__btn" type="button" data-gallery-index="3"
-                    data-full="assets/images/bathroom.avif"
+                    data-full="/assets/images/bathroom.avif"
                     data-caption-key="cap.bath">
               <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
-                   src="assets/images/bathroom.avif"
-                   alt="Bathroom with shower" data-i18n-attr="alt:cap.bath">
-              <span class="gallery__caption" data-i18n="cap.bath">Bathroom with shower</span>
+                   src="/assets/images/bathroom.avif"
+                   alt="Bathroom with shower">
+              <span class="gallery__caption">Bathroom with shower</span>
             </button>
           </li>
           <li class="gallery__item">
             <button class="gallery__btn" type="button" data-gallery-index="4"
-                    data-full="assets/images/house-alley.avif"
+                    data-full="/assets/images/house-alley.avif"
                     data-caption-key="cap.house">
               <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
-                   src="assets/images/house-alley.avif"
-                   alt="The house on a Chorio alley" data-i18n-attr="alt:cap.house">
-              <span class="gallery__caption" data-i18n="cap.house">The house on a Chorio alley</span>
+                   src="/assets/images/house-alley.avif"
+                   alt="The house on a Chorio alley">
+              <span class="gallery__caption">The house on a Chorio alley</span>
             </button>
           </li>
           <li class="gallery__item gallery__item--extra">
             <button class="gallery__btn" type="button" data-gallery-index="5"
-                    data-full="assets/images/sofa-bed.avif"
+                    data-full="/assets/images/sofa-bed.avif"
                     data-caption-key="cap.sofabed">
               <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
-                   src="assets/images/sofa-bed.avif"
-                   alt="Sofa bed for a third guest" data-i18n-attr="alt:cap.sofabed">
-              <span class="gallery__caption" data-i18n="cap.sofabed">Sofa bed for a third guest</span>
+                   src="/assets/images/sofa-bed.avif"
+                   alt="Sofa bed for a third guest">
+              <span class="gallery__caption">Sofa bed for a third guest</span>
             </button>
           </li>
         </ul>
@@ -268,44 +271,44 @@
       <div class="container overview__grid">
 
         <div class="overview__main">
-          <p class="eyebrow" data-i18n="house.eyebrow">The House</p>
-          <h2 class="section__title" id="house-title" data-i18n="house.title">Authentic island living, one floor above the lanes of Chorio</h2>
+          <p class="eyebrow">The House</p>
+          <h2 class="section__title" id="house-title">Authentic island living, one floor above the lanes of Chorio</h2>
 
           <ul class="pills" role="list">
-            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg><span data-i18n="pill.guests">3 Guests</span></li>
-            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-door"/></svg><span data-i18n="pill.bedroom">1 Bedroom</span></li>
-            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-bed"/></svg><span data-i18n="pill.beds">1 Bed + Sofa Bed</span></li>
-            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shower"/></svg><span data-i18n="pill.bath">1 Bathroom</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-users"/></svg><span>3 Guests</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-door"/></svg><span>1 Bedroom</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-bed"/></svg><span>1 Bed + Sofa Bed</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-shower"/></svg><span>1 Bathroom</span></li>
             <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-ruler"/></svg><span>48 m²</span></li>
-            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-stairs"/></svg><span data-i18n="pill.floor">1st floor</span></li>
+            <li class="pill"><svg class="icon icon--sm" aria-hidden="true"><use href="#i-stairs"/></svg><span>1st floor</span></li>
           </ul>
 
           <div class="prose">
-            <p data-i18n="house.p1">Flora's Guest House is a bright 48 m² apartment on the first floor of a traditional house in Chorio, the whitewashed capital of Kimolos. Thick Cycladic walls keep it cool through the summer heat, and the private balcony opens onto quiet lanes where life still moves at island pace.</p>
-            <p data-i18n="house.p2">Inside there is a bedroom, an extra sofa bed so up to three guests can stay, a full kitchen for slow breakfasts with local produce, a bathroom with shower, two air-conditioning units and fast Wi-Fi. Everything else — the tavernas, the cafés, the village square — is a short stroll away.</p>
+            <p>Flora's Guest House is a bright 48 m² apartment on the first floor of a traditional house in Chorio, the whitewashed capital of Kimolos. Thick Cycladic walls keep it cool through the summer heat, and the private balcony opens onto quiet lanes where life still moves at island pace.</p>
+            <p>Inside there is a bedroom, an extra sofa bed so up to three guests can stay, a full kitchen for slow breakfasts with local produce, a bathroom with shower, two air-conditioning units and fast Wi-Fi. Everything else — the tavernas, the cafés, the village square — is a short stroll away.</p>
           </div>
 
-          <h3 class="subheading" data-i18n="highlights.title">Why guests love it</h3>
+          <h3 class="subheading">Why guests love it</h3>
           <ul class="highlights" role="list">
             <li class="highlight-card">
               <span class="highlight-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>
-              <h4 class="highlight-card__title" data-i18n="hl.1.title">Top 10% Rated Stay</h4>
-              <p class="highlight-card__text" data-i18n="hl.1.text">Recognized for guest satisfaction, cleanliness, and reliability.</p>
+              <h4 class="highlight-card__title">Top 10% Rated Stay</h4>
+              <p class="highlight-card__text">Recognized for guest satisfaction, cleanliness, and reliability.</p>
             </li>
             <li class="highlight-card">
               <span class="highlight-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
-              <h4 class="highlight-card__title" data-i18n="hl.2.title">Heart of Chorio</h4>
-              <p class="highlight-card__text" data-i18n="hl.2.text">Walking distance to tavernas, cafés and the central square, with easy access to the port.</p>
+              <h4 class="highlight-card__title">Heart of Chorio</h4>
+              <p class="highlight-card__text">Walking distance to tavernas, cafés and the central square, with easy access to the port.</p>
             </li>
             <li class="highlight-card">
               <span class="highlight-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></span>
-              <h4 class="highlight-card__title" data-i18n="hl.3.title">Private Balcony with Village Views</h4>
-              <p class="highlight-card__text" data-i18n="hl.3.text">Ideal for morning coffee or evening drinks overlooking traditional Cycladic alleys.</p>
+              <h4 class="highlight-card__title">Private Balcony with Village Views</h4>
+              <p class="highlight-card__text">Ideal for morning coffee or evening drinks overlooking traditional Cycladic alleys.</p>
             </li>
             <li class="highlight-card">
               <span class="highlight-card__icon"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></span>
-              <h4 class="highlight-card__title" data-i18n="hl.4.title">Warm Local Hospitality</h4>
-              <p class="highlight-card__text" data-i18n="hl.4.text">An attentive host who shares her best island tips and makes you feel at home.</p>
+              <h4 class="highlight-card__title">Warm Local Hospitality</h4>
+              <p class="highlight-card__text">An attentive host who shares her best island tips and makes you feel at home.</p>
             </li>
           </ul>
         </div>
@@ -314,51 +317,51 @@
         <aside class="overview__aside" id="booking" aria-labelledby="booking-title">
           <div class="booking-card">
             <div class="booking-card__head">
-              <h2 class="booking-card__title" id="booking-title" data-i18n="book.title">Book your stay</h2>
+              <h2 class="booking-card__title" id="booking-title">Book your stay</h2>
               <span class="badge badge--accent">
                 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-check"/></svg>
-                <span data-i18n="book.badge">Zero platform fees</span>
+                <span>Zero platform fees</span>
               </span>
             </div>
-            <p class="booking-card__intro" data-i18n="book.intro">Send Flora a direct inquiry and she'll reply personally with availability and her best rate.</p>
+            <p class="booking-card__intro">Send Flora a direct inquiry and she'll reply personally with availability and her best rate.</p>
             <p class="booking-card__season" id="bf-season"></p>
 
             <form class="booking-form" id="booking-form" novalidate>
               <div class="booking-form__dates">
                 <div class="field">
-                  <label class="field__label" for="bf-checkin" data-i18n="field.checkin">Check-in</label>
+                  <label class="field__label" for="bf-checkin">Check-in</label>
                   <input class="field__input" type="date" id="bf-checkin" name="checkin" required aria-describedby="bf-checkin-err">
                   <p class="field__error" id="bf-checkin-err" aria-live="polite"></p>
                 </div>
                 <div class="field">
-                  <label class="field__label" for="bf-checkout" data-i18n="field.checkout">Check-out</label>
+                  <label class="field__label" for="bf-checkout">Check-out</label>
                   <input class="field__input" type="date" id="bf-checkout" name="checkout" required aria-describedby="bf-checkout-err">
                   <p class="field__error" id="bf-checkout-err" aria-live="polite"></p>
                 </div>
               </div>
               <div class="field">
-                <label class="field__label" for="bf-guests" data-i18n="field.guests">Guests</label>
+                <label class="field__label" for="bf-guests">Guests</label>
                 <select class="field__input" id="bf-guests" name="guests" required>
-                  <option value="1" data-i18n="guests.1">1 guest</option>
-                  <option value="2" selected data-i18n="guests.2">2 guests</option>
-                  <option value="3" data-i18n="guests.3">3 guests</option>
+                  <option value="1">1 guest</option>
+                  <option value="2" selected>2 guests</option>
+                  <option value="3">3 guests</option>
                 </select>
               </div>
               <p class="booking-form__summary" id="bf-summary" aria-live="polite"></p>
               <div class="field">
-                <label class="field__label" for="bf-name" data-i18n="field.name">Full name</label>
+                <label class="field__label" for="bf-name">Full name</label>
                 <input class="field__input" type="text" id="bf-name" name="name" autocomplete="name" required aria-describedby="bf-name-err">
                 <p class="field__error" id="bf-name-err" aria-live="polite"></p>
               </div>
               <div class="field">
-                <label class="field__label" for="bf-email" data-i18n="field.email">Email</label>
+                <label class="field__label" for="bf-email">Email</label>
                 <input class="field__input" type="email" id="bf-email" name="email" autocomplete="email" required aria-describedby="bf-email-err">
                 <p class="field__error" id="bf-email-err" aria-live="polite"></p>
               </div>
               <div class="field">
-                <label class="field__label" for="bf-message" data-i18n="field.message">Message (optional)</label>
+                <label class="field__label" for="bf-message">Message (optional)</label>
                 <textarea class="field__input field__input--textarea" id="bf-message" name="message" rows="3"
-                          data-i18n-attr="placeholder:field.messagePh" placeholder="Arrival ferry, questions, special requests…"></textarea>
+                          placeholder="Arrival ferry, questions, special requests…"></textarea>
               </div>
               <!-- Honeypot: hidden from people, bots fill it in and get rejected -->
               <div class="hp-field" aria-hidden="true">
@@ -368,17 +371,17 @@
               <p class="booking-form__status" id="bf-status" role="alert"></p>
               <button class="btn btn--primary btn--block" type="submit" id="bf-submit">
                 <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-                <span data-i18n="book.submit">Send Inquiry</span>
+                <span>Send Inquiry</span>
               </button>
             </form>
 
-            <div class="booking-card__divider"><span data-i18n="book.or">or</span></div>
+            <div class="booking-card__divider"><span>or</span></div>
 
             <a class="btn btn--outline btn--block" href="https://www.airbnb.com/rooms/36861866" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="book.airbnb">View &amp; Book on Airbnb</span>
+              <span>View &amp; Book on Airbnb</span>
               <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>
             </a>
-            <p class="booking-card__note" data-i18n="book.note">An inquiry is not a confirmed booking until Flora replies.</p>
+            <p class="booking-card__note">An inquiry is not a confirmed booking until Flora replies.</p>
           </div>
         </aside>
       </div>
@@ -388,41 +391,41 @@
     <section class="section amenities" id="amenities" aria-labelledby="amenities-title">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow" data-i18n="amen.eyebrow">Amenities</p>
-          <h2 class="section__title" id="amenities-title" data-i18n="amen.title">Everything you need for a slow island stay</h2>
+          <p class="eyebrow">Amenities</p>
+          <h2 class="section__title" id="amenities-title">Everything you need for a slow island stay</h2>
         </div>
         <ul class="amenities__grid" role="list">
           <li class="amenity">
             <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-snow"/></svg></span>
-            <div><h3 class="amenity__title" data-i18n="amen.ac">2 Air-Conditioning Units</h3><p class="amenity__text" data-i18n="amen.ac.t">Stay cool through the Cycladic summer</p></div>
+            <div><h3 class="amenity__title">2 Air-Conditioning Units</h3><p class="amenity__text">Stay cool through the Cycladic summer</p></div>
           </li>
           <li class="amenity">
             <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-kitchen"/></svg></span>
-            <div><h3 class="amenity__title" data-i18n="amen.kitchen">Full Kitchen</h3><p class="amenity__text" data-i18n="amen.kitchen.t">Refrigerator &amp; electric cooker</p></div>
+            <div><h3 class="amenity__title">Full Kitchen</h3><p class="amenity__text">Refrigerator &amp; electric cooker</p></div>
           </li>
           <li class="amenity">
             <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-washer"/></svg></span>
-            <div><h3 class="amenity__title" data-i18n="amen.washer">Free In-Unit Washer</h3><p class="amenity__text" data-i18n="amen.washer.t">Pack light, stay longer</p></div>
+            <div><h3 class="amenity__title">Free In-Unit Washer</h3><p class="amenity__text">Pack light, stay longer</p></div>
           </li>
           <li class="amenity">
             <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-wifi"/></svg></span>
-            <div><h3 class="amenity__title" data-i18n="amen.wifi">Free High-Speed Wi-Fi</h3><p class="amenity__text" data-i18n="amen.wifi.t">Stream, work, or plan tomorrow's beach</p></div>
+            <div><h3 class="amenity__title">Free High-Speed Wi-Fi</h3><p class="amenity__text">Stream, work, or plan tomorrow's beach</p></div>
           </li>
           <li class="amenity">
             <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-balcony"/></svg></span>
-            <div><h3 class="amenity__title" data-i18n="amen.balcony">Private Balcony</h3><p class="amenity__text" data-i18n="amen.balcony.t">Village views over Chorio</p></div>
+            <div><h3 class="amenity__title">Private Balcony</h3><p class="amenity__text">Village views over Chorio</p></div>
           </li>
           <li class="amenity">
             <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-tv"/></svg></span>
-            <div><h3 class="amenity__title" data-i18n="amen.tv">32" HDTV</h3><p class="amenity__text" data-i18n="amen.tv.t">For quiet evenings in</p></div>
+            <div><h3 class="amenity__title">32" HDTV</h3><p class="amenity__text">For quiet evenings in</p></div>
           </li>
           <li class="amenity">
             <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-parking"/></svg></span>
-            <div><h3 class="amenity__title" data-i18n="amen.parking">Free Street Parking</h3><p class="amenity__text" data-i18n="amen.parking.t">Nearby, at no extra cost</p></div>
+            <div><h3 class="amenity__title">Free Street Parking</h3><p class="amenity__text">Nearby, at no extra cost</p></div>
           </li>
           <li class="amenity">
             <span class="amenity__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-shower"/></svg></span>
-            <div><h3 class="amenity__title" data-i18n="amen.bath">Bathroom with Shower</h3><p class="amenity__text" data-i18n="amen.bath.t">Private WC with shower</p></div>
+            <div><h3 class="amenity__title">Bathroom with Shower</h3><p class="amenity__text">Private WC with shower</p></div>
           </li>
         </ul>
       </div>
@@ -432,15 +435,15 @@
     <section class="section section--sand location" id="location" aria-labelledby="location-title">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow" data-i18n="loc.eyebrow">Location</p>
-          <h2 class="section__title" id="location-title" data-i18n="loc.title">Exploring Kimolos from Chorio</h2>
-          <p class="section__lead" data-i18n="loc.lead">Kimolos is a small, unhurried island just across from Milos, reached by ferry to Psathi port or the short hop from Pollonia. From the house you can walk everywhere in Chorio, and the island's beaches are a short drive or a scenic hike away.</p>
+          <p class="eyebrow">Location</p>
+          <h2 class="section__title" id="location-title">Exploring Kimolos from Chorio</h2>
+          <p class="section__lead">Kimolos is a small, unhurried island just across from Milos, reached by ferry to Psathi port or the short hop from Pollonia. From the house you can walk everywhere in Chorio, and the island's beaches are a short drive or a scenic hike away.</p>
         </div>
 
         <div class="location__grid">
           <div class="location__map-wrap">
-            <div class="location__map" id="map" role="region" aria-label="Map of Chorio, Kimolos" data-i18n-attr="aria-label:loc.mapLabel">
-              <p class="location__map-fallback" data-i18n="loc.loading">Loading map…</p>
+            <div class="location__map" id="map" role="region" aria-label="Map of Chorio, Kimolos">
+              <p class="location__map-fallback">Loading map…</p>
             </div>
           </div>
 
@@ -448,53 +451,53 @@
             <li>
               <button class="place" type="button" data-place="square">
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-square"/></svg></span>
-                <span class="place__name" data-i18n="poi.square">Chorio Square</span>
-                <span class="place__dist" data-i18n="poi.square.d">2 min walk</span>
+                <span class="place__name">Chorio Square</span>
+                <span class="place__dist">2 min walk</span>
               </button>
             </li>
             <li>
               <button class="place" type="button" data-place="kastro">
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-castle"/></svg></span>
-                <span class="place__name" data-i18n="poi.kastro">Medieval Kastro</span>
-                <span class="place__dist" data-i18n="poi.kastro.d">3 min walk</span>
+                <span class="place__name">Medieval Kastro</span>
+                <span class="place__dist">3 min walk</span>
               </button>
             </li>
             <li>
               <button class="place" type="button" data-place="psathi">
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-ferry"/></svg></span>
-                <span class="place__name" data-i18n="poi.psathi">Psathi Port</span>
-                <span class="place__dist" data-i18n="poi.psathi.d">~1 km · 15 min walk</span>
+                <span class="place__name">Psathi Port</span>
+                <span class="place__dist">~1 km · 15 min walk</span>
               </button>
             </li>
             <li>
               <button class="place" type="button" data-place="aliki">
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
-                <span class="place__name" data-i18n="poi.aliki">Aliki Beach</span>
-                <span class="place__dist" data-i18n="poi.aliki.d">~3 km · 6 min drive</span>
+                <span class="place__name">Aliki Beach</span>
+                <span class="place__dist">~3 km · 6 min drive</span>
               </button>
             </li>
             <li>
               <button class="place" type="button" data-place="bonatsa">
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
-                <span class="place__name" data-i18n="poi.bonatsa">Bonatsa Beach</span>
-                <span class="place__dist" data-i18n="poi.bonatsa.d">~4 km · 8 min drive</span>
+                <span class="place__name">Bonatsa Beach</span>
+                <span class="place__dist">~4 km · 8 min drive</span>
               </button>
             </li>
             <li>
               <button class="place" type="button" data-place="prassa">
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
-                <span class="place__name" data-i18n="poi.prassa">Prassa Beach</span>
-                <span class="place__dist" data-i18n="poi.prassa.d">~6 km · 12 min drive</span>
+                <span class="place__name">Prassa Beach</span>
+                <span class="place__dist">~6 km · 12 min drive</span>
               </button>
             </li>
             <li>
               <button class="place" type="button" data-place="skiadi">
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-rock"/></svg></span>
-                <span class="place__name" data-i18n="poi.skiadi">Skiadi Rock</span>
-                <span class="place__dist" data-i18n="poi.skiadi.d">~3.5 km · ~1 h hike</span>
+                <span class="place__name">Skiadi Rock</span>
+                <span class="place__dist">~3.5 km · ~1 h hike</span>
               </button>
             </li>
-            <li class="places__note" data-i18n="loc.note">Distances and times are approximate.</li>
+            <li class="places__note">Distances and times are approximate.</li>
           </ul>
         </div>
       </div>
@@ -505,19 +508,19 @@
       <div class="container">
         <article class="host-card">
           <div class="host-card__body">
-            <p class="eyebrow" data-i18n="host.eyebrow">Your Host</p>
-            <h2 class="section__title" id="host-title" data-i18n="host.title">Meet Flora Ninou</h2>
-            <p class="host-card__bio" data-i18n="host.bio">Flora has been welcoming guests to Chorio for more than seven years. Expect a warm welcome and honest tips on the quietest beaches and the best tavernas.</p>
+            <p class="eyebrow">Your Host</p>
+            <h2 class="section__title" id="host-title">Meet Flora Ninou</h2>
+            <p class="host-card__bio">Flora has been welcoming guests to Chorio for more than seven years. Expect a warm welcome and honest tips on the quietest beaches and the best tavernas.</p>
             <ul class="host-card__facts" role="list">
-              <li class="host-fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span data-i18n="host.f1">7+ years hosting</span></li>
-              <li class="host-fact"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span data-i18n="host.f2">Top 10% of homes</span></li>            </ul>
+              <li class="host-fact"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg><span>7+ years hosting</span></li>
+              <li class="host-fact"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><span>Top 10% of homes</span></li>            </ul>
             <div class="host-card__actions">
               <a class="btn btn--primary" href="#booking" data-contact-host>
                 <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
-                <span data-i18n="host.message">Message Flora</span>
+                <span>Message Flora</span>
               </a>
               <a class="btn btn--outline" href="https://www.airbnb.com/rooms/36861866" target="_blank" rel="noopener noreferrer">
-                <span data-i18n="host.airbnb">Contact via Airbnb</span>
+                <span>Contact via Airbnb</span>
                 <svg class="icon icon--sm" aria-hidden="true"><use href="#i-external"/></svg>
               </a>
             </div>
@@ -532,42 +535,42 @@
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
         <p class="site-footer__name">Flora's Guest House</p>
-        <p class="site-footer__text" data-i18n="footer.tagline">A Cycladic home in Chorio, Kimolos.</p>
-        <address class="site-footer__address" data-i18n="footer.address">Chorio, Kimolos 840 04, Cyclades, Greece</address>
+        <p class="site-footer__text">A Cycladic home in Chorio, Kimolos.</p>
+        <address class="site-footer__address">Chorio, Kimolos 840 04, Cyclades, Greece</address>
       </div>
-      <nav class="site-footer__col" aria-label="Footer" data-i18n-attr="aria-label:footer.nav">
-        <p class="site-footer__heading" data-i18n="footer.explore">Explore</p>
+      <nav class="site-footer__col" aria-label="Footer">
+        <p class="site-footer__heading">Explore</p>
         <ul class="site-footer__links" role="list">
-          <li><a href="#house" data-i18n="nav.house">The House</a></li>
-          <li><a href="#amenities" data-i18n="nav.amenities">Amenities</a></li>
-          <li><a href="#location" data-i18n="nav.location">Location</a></li>
+          <li><a href="#house">The House</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#location">Location</a></li>
         </ul>
       </nav>
       <div class="site-footer__col">
-        <p class="site-footer__heading" data-i18n="footer.book">Book</p>
+        <p class="site-footer__heading">Book</p>
         <ul class="site-footer__links" role="list">
-          <li><a href="#booking" data-i18n="nav.book">Book Direct</a></li>
-          <li><a href="https://www.airbnb.com/rooms/36861866" target="_blank" rel="noopener noreferrer" data-i18n="footer.airbnb">Airbnb listing</a></li>
+          <li><a href="#booking">Book Direct</a></li>
+          <li><a href="https://www.airbnb.com/rooms/36861866" target="_blank" rel="noopener noreferrer">Airbnb listing</a></li>
         </ul>
       </div>
       <div class="site-footer__col">
-        <p class="site-footer__heading" data-i18n="footer.reg">Registration</p>
-        <p class="site-footer__text"><span data-i18n="footer.ama">AMA</span>: 00000793734</p>
+        <p class="site-footer__heading">Registration</p>
+        <p class="site-footer__text"><span>AMA</span>: 00000793734</p>
       </div>
     </div>
     <div class="container site-footer__bottom">
-      <p>© <span id="year">2026</span> Flora's Guest House · <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a></p>
-      <p class="site-footer__credit"><span data-i18n="footer.credit">Design &amp; development by</span> <a href="https://aegeanwebservices.com" target="_blank" rel="noopener">Aegean Web Services</a></p>
+      <p>© <span id="year">2026</span> Flora's Guest House · <a href="/privacy.html">Privacy Policy</a></p>
+      <p class="site-footer__credit"><span>Design &amp; development by</span> <a href="https://aegeanwebservices.com" target="_blank" rel="noopener">Aegean Web Services</a></p>
     </div>
   </footer>
 
   <!-- ===================================================== LIGHTBOX -->
-  <dialog class="lightbox" id="lightbox" aria-label="Photo gallery" data-i18n-attr="aria-label:lb.label">
+  <dialog class="lightbox" id="lightbox" aria-label="Photo gallery">
     <div class="lightbox__inner">
-      <button class="lightbox__close" type="button" data-lb-close aria-label="Close" data-i18n-attr="aria-label:lb.close">
+      <button class="lightbox__close" type="button" data-lb-close aria-label="Close">
         <svg class="icon icon--lg" aria-hidden="true"><use href="#i-close"/></svg>
       </button>
-      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous photo" data-i18n-attr="aria-label:lb.prev">
+      <button class="lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous photo">
         <svg class="icon icon--lg" aria-hidden="true"><use href="#i-left"/></svg>
       </button>
       <figure class="lightbox__figure">
@@ -577,7 +580,7 @@
           <span class="lightbox__counter" id="lightbox-counter"></span>
         </figcaption>
       </figure>
-      <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next photo" data-i18n-attr="aria-label:lb.next">
+      <button class="lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next photo">
         <svg class="icon icon--lg" aria-hidden="true"><use href="#i-right"/></svg>
       </button>
     </div>
@@ -587,16 +590,16 @@
   <dialog class="modal" id="confirm-modal" aria-labelledby="confirm-title">
     <div class="modal__body">
       <span class="modal__icon"><svg class="icon icon--lg" aria-hidden="true"><use href="#i-check"/></svg></span>
-      <h2 class="modal__title" id="confirm-title" data-i18n="modal.title">Thank you — inquiry sent!</h2>
+      <h2 class="modal__title" id="confirm-title">Thank you — inquiry sent!</h2>
       <p class="modal__text" id="confirm-text"></p>
       <dl class="modal__summary">
-        <div><dt data-i18n="field.checkin">Check-in</dt><dd id="cm-checkin"></dd></div>
-        <div><dt data-i18n="field.checkout">Check-out</dt><dd id="cm-checkout"></dd></div>
-        <div><dt data-i18n="modal.nights">Nights</dt><dd id="cm-nights"></dd></div>
-        <div><dt data-i18n="field.guests">Guests</dt><dd id="cm-guests"></dd></div>
+        <div><dt>Check-in</dt><dd id="cm-checkin"></dd></div>
+        <div><dt>Check-out</dt><dd id="cm-checkout"></dd></div>
+        <div><dt>Nights</dt><dd id="cm-nights"></dd></div>
+        <div><dt>Guests</dt><dd id="cm-guests"></dd></div>
       </dl>
       <form method="dialog">
-        <button class="btn btn--primary btn--block" type="submit" data-i18n="modal.close">Close</button>
+        <button class="btn btn--primary btn--block" type="submit">Close</button>
       </form>
     </div>
   </dialog>
