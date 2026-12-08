@@ -121,8 +121,8 @@
       'err.past': "Check-in can't be in the past.",
       'err.order': 'Check-out must be after check-in.',
       'err.long': 'Inquiries are limited to {max} nights — message Flora for longer stays.',
-      'err.season': 'We accept inquiries for stays between 1 July and 30 September.',
-      'book.season': 'Open for stays from 1 July to 30 September · minimum 4 nights.',
+      'err.season': 'We accept inquiries for stays between {start} and {end}.',
+      'book.season': 'Open for stays from {start} to {end} · minimum {min} nights.',
       'err.short': 'The minimum stay is {min} nights.',
       'err.send': 'Sorry, the inquiry could not be sent. Please try again, or contact Flora via Airbnb.',
 
@@ -274,8 +274,8 @@
       'err.past': 'Η άφιξη δεν μπορεί να είναι σε παρελθοντική ημερομηνία.',
       'err.order': 'Η αναχώρηση πρέπει να είναι μετά την άφιξη.',
       'err.long': 'Τα ερωτήματα αφορούν έως {max} νύχτες — για μεγαλύτερη διαμονή επικοινωνήστε με τη Φλώρα.',
-      'err.season': 'Δεχόμαστε ερωτήματα για διαμονές από 1 Ιουλίου έως 30 Σεπτεμβρίου.',
-      'book.season': 'Διαθέσιμο για διαμονές από 1 Ιουλίου έως 30 Σεπτεμβρίου · ελάχιστη διαμονή 4 νύχτες.',
+      'err.season': 'Δεχόμαστε ερωτήματα για διαμονές από {start} έως {end}.',
+      'book.season': 'Διαθέσιμο για διαμονές από {start} έως {end} · ελάχιστη διαμονή {min} νύχτες.',
       'err.short': 'Η ελάχιστη διαμονή είναι {min} νύχτες.',
       'err.send': 'Δυστυχώς το ερώτημα δεν στάλθηκε. Δοκιμάστε ξανά ή επικοινωνήστε με τη Φλώρα μέσω Airbnb.',
 
@@ -567,6 +567,19 @@
     // Season window for a given year
     const seasonStart = (y) => new Date(y, CONFIG.season.start[0] - 1, CONFIG.season.start[1]);
     const seasonEnd = (y) => new Date(y, CONFIG.season.end[0] - 1, CONFIG.season.end[1]);
+    // Season text built from CONFIG, e.g. "1 July" / "1 Ιουλίου"
+    const dayMonth = ([m, d]) => new Intl.DateTimeFormat(lang === 'el' ? 'el-GR' : 'en-GB',
+      { day: 'numeric', month: 'long' }).format(new Date(2000, m - 1, d));
+    const seasonVars = () => ({
+      start: dayMonth(CONFIG.season.start),
+      end: dayMonth(CONFIG.season.end),
+      min: CONFIG.minNights
+    });
+    const seasonNote = $('#bf-season');
+    const renderSeason = () => { if (seasonNote) seasonNote.textContent = t('book.season', seasonVars()); };
+    langListeners.push(renderSeason);
+    renderSeason();
+
     // First day a guest can check in: today, or the start of the next open season
     function firstCheckin() {
       const now = today();
@@ -602,12 +615,12 @@
 
       if (!ci) errors.checkin = t('err.required');
       else if (ci < today()) errors.checkin = t('err.past');
-      else if (ci < seasonStart(ci.getFullYear()) || addDays(ci, CONFIG.minNights) > seasonEnd(ci.getFullYear())) errors.checkin = t('err.season');
+      else if (ci < seasonStart(ci.getFullYear()) || addDays(ci, CONFIG.minNights) > seasonEnd(ci.getFullYear())) errors.checkin = t('err.season', seasonVars());
 
       if (!co) errors.checkout = t('err.required');
       else if (ci && co <= ci) errors.checkout = t('err.order');
       else if (ci && nightsBetween(ci, co) < CONFIG.minNights) errors.checkout = t('err.short', { min: CONFIG.minNights });
-      else if (ci && !errors.checkin && co > seasonEnd(ci.getFullYear())) errors.checkout = t('err.season');
+      else if (ci && !errors.checkin && co > seasonEnd(ci.getFullYear())) errors.checkout = t('err.season', seasonVars());
       else if (ci && nightsBetween(ci, co) > CONFIG.maxNights) errors.checkout = t('err.long', { max: CONFIG.maxNights });
 
       if (!onlyDates) {
