@@ -12,7 +12,7 @@
      nothing is sent). Intended for a Google Apps Script web app
      ("https://script.google.com/macros/s/…/exec", deployed with access "Anyone").  */
   const CONFIG = {
-    inquiryEndpoint: '',
+    inquiryEndpoint: 'https://script.google.com/macros/s/AKfycbyxHMr8cwlSbj2dsNs6NW5_rjGNxuzjCueHhAUB7hLp0jLCyFGt_cD3TeHICEisejs_/exec',
     maxNights: 60,
     storageKey: 'floras-lang',
     map: {
@@ -545,7 +545,8 @@
       guests: $('#bf-guests'),
       name: $('#bf-name'),
       email: $('#bf-email'),
-      message: $('#bf-message')
+      message: $('#bf-message'),
+      website_hp: $('#bf-website')
     };
     const summary = $('#bf-summary');
     const status = $('#bf-status');
@@ -677,7 +678,10 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-      return res.ok;
+      if (!res.ok) return false;
+      // Apps Script always answers 200, so check the result it reports
+      const data = await res.json().catch(() => null);
+      return Boolean(data && data.result === 'success');
     }
 
     form.addEventListener('submit', async (e) => {
@@ -701,7 +705,9 @@
         name: f.name.value.trim(),
         email: f.email.value.trim(),
         message: f.message.value.trim(),
-        language: lang
+        language: lang,
+        website_hp: f.website_hp ? f.website_hp.value : '',
+        ts: Date.now()
       };
 
       submitBtn.disabled = true;
