@@ -9,8 +9,8 @@
   /* ------------------------------------------------------------------ CONFIG
      inquiryEndpoint: where the Direct Booking Inquiry is POSTed as JSON.
      Leave empty to run in demo mode (validation + confirmation modal only,
-     nothing is sent). Works with e.g. Formspree ("https://formspree.io/f/xxxx"),
-     a Cloudflare Pages Function ("/api/inquiry"), Getform, Basin, etc.          */
+     nothing is sent). Intended for a Google Apps Script web app
+     ("https://script.google.com/macros/s/…/exec", deployed with access "Anyone").  */
   const CONFIG = {
     inquiryEndpoint: '',
     maxNights: 60,
@@ -180,9 +180,9 @@
       'footer.explore': 'Explore',
       'footer.book': 'Book',
       'footer.airbnb': 'Airbnb listing',
+      'footer.privacy': 'Privacy Policy',
       'footer.reg': 'Registration',
       'footer.ama': 'AMA',
-      'footer.rights': 'All rights reserved.',
       'footer.credit': 'Design & development by',
 
       'lb.label': 'Photo gallery',
@@ -329,9 +329,9 @@
       'footer.explore': 'Περιήγηση',
       'footer.book': 'Κράτηση',
       'footer.airbnb': 'Καταχώριση στο Airbnb',
+      'footer.privacy': 'Πολιτική Απορρήτου',
       'footer.reg': 'Αριθμός Μητρώου',
       'footer.ama': 'ΑΜΑ',
-      'footer.rights': 'Με επιφύλαξη παντός δικαιώματος.',
       'footer.credit': 'Σχεδιασμός & υλοποίηση από',
 
       'lb.label': 'Συλλογή φωτογραφιών',
@@ -669,7 +669,10 @@
       if (!CONFIG.inquiryEndpoint) return true; // demo mode
       const res = await fetch(CONFIG.inquiryEndpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        // text/plain keeps this a "simple" CORS request: Google Apps Script web apps
+        // cannot answer the preflight that application/json would trigger.
+        // In the script, read it with JSON.parse(e.postData.contents).
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
       return res.ok;
