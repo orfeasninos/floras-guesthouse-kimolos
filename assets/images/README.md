@@ -1,14 +1,16 @@
 # Photos
 
-Drop your own `.webp` / `.jpg` photos here, then update the matching `src` / `data-full`
-attributes in `index.html` (each slot is marked with a `<!-- SWAP: … -->` comment):
+Current photos are temporary (to be replaced with a professional shoot).
+To swap one, drop the new file here and update the matching `src` / `data-full`
+attributes in `index.html`.
 
-| Slot            | Suggested file              | Ratio      |
-|-----------------|-----------------------------|------------|
-| Hero            | `hero.webp` (~1920px wide)  | landscape  |
-| Gallery 1       | `living-room.webp`          | 4:3        |
-| Gallery 2       | `bedroom.webp`              | 4:3 or 1:1 |
-| Gallery 3       | `kitchen.webp`              | 4:3 or 1:1 |
-| Gallery 4       | `balcony-view.webp`         | 4:3 or 1:1 |
-| Gallery 5       | `chorio-streets.webp`       | 4:3 or 1:1 |
-| Social preview  | `og-image.jpg` (1200×630)   | 1.91:1     |
+| Slot                         | File               | Notes                                  |
+|------------------------------|--------------------|----------------------------------------|
+| Hero                         | `facade.avif`      | ideally a landscape photo ~1920px wide |
+| Gallery 1 (large tile)       | `bedroom.avif`     |                                        |
+| Gallery 2                    | `living-room.avif` |                                        |
+| Gallery 3                    | `kitchen.avif`     |                                        |
+| Gallery 4                    | `bathroom.avif`    |                                        |
+| Gallery 5                    | `house-alley.avif` |                                        |
+| Gallery 6 (lightbox only)    | `sofa-bed.avif`    | hidden in the grid                     |
+| Social preview (not set yet) | `og-image.jpg`     | 1200×630                               |

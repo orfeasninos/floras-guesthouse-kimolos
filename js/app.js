@@ -54,7 +54,7 @@
       'nav.open': 'Open menu',
       'nav.close': 'Close menu',
 
-      'hero.alt': 'Whitewashed Cycladic houses on a hillside above the Aegean',
+      'hero.alt': "The white facade of Flora's Guest House with its blue balcony and shutters",
       'hero.badge': 'Top 10% Guest Favorite · Chorio, Kimolos',
       'hero.title': 'A quiet Cycladic home in the heart of Chorio',
       'hero.subtitle': 'A 48 m² first-floor apartment with a private balcony over whitewashed alleys — steps from the tavernas, the Kastro and the road down to the port.',
@@ -77,8 +77,9 @@
       'cap.living': 'Living room',
       'cap.bedroom': 'Bedroom',
       'cap.kitchen': 'Fully equipped kitchen',
-      'cap.balcony': 'Balcony view over Chorio',
-      'cap.streets': 'The alleys of Chorio',
+      'cap.bath': 'Bathroom with shower',
+      'cap.house': 'The house on a Chorio alley',
+      'cap.sofabed': 'Sofa bed for a third guest',
 
       'house.eyebrow': 'The House',
       'house.title': 'Authentic island living, one floor above the lanes of Chorio',
@@ -203,7 +204,7 @@
       'nav.open': 'Άνοιγμα μενού',
       'nav.close': 'Κλείσιμο μενού',
 
-      'hero.alt': 'Ασβεστωμένα κυκλαδίτικα σπίτια σε πλαγιά πάνω από το Αιγαίο',
+      'hero.alt': 'Η λευκή πρόσοψη του Flora\'s Guest House με το μπλε μπαλκόνι και τα παραθυρόφυλλα',
       'hero.badge': 'Στο κορυφαίο 10% · Χωριό, Κίμωλος',
       'hero.title': 'Ένα ήσυχο κυκλαδίτικο σπίτι στην καρδιά του Χωριού',
       'hero.subtitle': 'Διαμέρισμα 48 m² στον πρώτο όροφο με ιδιωτικό μπαλκόνι πάνω από τα ασβεστωμένα σοκάκια — λίγα βήματα από τις ταβέρνες, το Κάστρο και τον δρόμο για το λιμάνι.',
@@ -226,8 +227,9 @@
       'cap.living': 'Σαλόνι',
       'cap.bedroom': 'Υπνοδωμάτιο',
       'cap.kitchen': 'Πλήρως εξοπλισμένη κουζίνα',
-      'cap.balcony': 'Θέα από το μπαλκόνι στο Χωριό',
-      'cap.streets': 'Τα σοκάκια του Χωριού',
+      'cap.bath': 'Μπάνιο με ντουζιέρα',
+      'cap.house': 'Το σπίτι σε σοκάκι του Χωριού',
+      'cap.sofabed': 'Καναπές-κρεβάτι για τρίτο επισκέπτη',
 
       'house.eyebrow': 'Το Σπίτι',
       'house.title': 'Αυθεντική νησιώτικη ζωή, έναν όροφο πάνω από τα σοκάκια του Χωριού',

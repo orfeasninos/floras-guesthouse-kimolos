@@ -357,6 +357,7 @@ address { font-style: normal; }
 }
 .hero__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
 .hero__img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+.hero__img--facade { object-position: center 35%; }
 .hero__overlay {
   position: absolute;
   inset: 0;
@@ -436,6 +437,7 @@ address { font-style: normal; }
 }
 .gallery__item { min-height: 0; }
 .gallery__item--feature { grid-row: span 2; }
+.gallery__item--extra { display: none; }
 .gallery__btn {
   position: relative;
   display: block;

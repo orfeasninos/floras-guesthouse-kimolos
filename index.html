@@ -143,11 +143,10 @@
     <!-- ===================================================== HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__media">
-        <!-- SWAP: replace with your own hero photo, e.g.
-             <img class="hero__img" src="assets/images/hero.webp" alt="…" width="1920" height="1280" fetchpriority="high"> -->
-        <img class="hero__img"
-             src="assets/images/placeholder-hero.svg" width="1920" height="1280" fetchpriority="high"
-             alt="Whitewashed Cycladic houses on a hillside above the Aegean"
+        <!-- SWAP: replace with a landscape hero photo (~1920px wide) when available -->
+        <img class="hero__img hero__img--facade"
+             src="assets/images/facade.avif" width="1440" height="1920" fetchpriority="high"
+             alt="The white facade of Flora's Guest House with its blue balcony and shutters"
              data-i18n-attr="alt:hero.alt">
       </div>
       <div class="hero__overlay" aria-hidden="true"></div>
@@ -195,65 +194,70 @@
         </div>
 
         <!--
-          SWAP YOUR PHOTOS: drop files into assets/images/ and change each <img src> below, e.g.
-            src="assets/images/living-room.webp"
-          Also update `data-full` (the larger version shown in the lightbox) — it can be the same file.
-          Recommended: ~1600px wide .webp, landscape for the first tile.
+          PHOTOS: files live in assets/images/. To swap one, change its <img src> and `data-full`
+          (the version shown in the lightbox; it can be the same file).
+          The first tile is the large one. The last tile (--extra) is hidden in the grid and only
+          appears when browsing the lightbox.
         -->
         <ul class="gallery__grid" role="list">
           <li class="gallery__item gallery__item--feature">
             <button class="gallery__btn" type="button" data-gallery-index="0"
-                    data-full="assets/images/placeholder.svg"
-                    data-caption-key="cap.living">
-              <!-- SWAP: assets/images/living-room.webp -->
-              <img class="gallery__img" loading="lazy" decoding="async" width="1200" height="900"
-                   src="assets/images/placeholder.svg"
-                   alt="Bright living room with sofa and dining table" data-i18n-attr="alt:cap.living">
-              <span class="gallery__caption" data-i18n="cap.living">Living room</span>
+                    data-full="assets/images/bedroom.avif"
+                    data-caption-key="cap.bedroom">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1080"
+                   src="assets/images/bedroom.avif"
+                   alt="Bedroom with double bed" data-i18n-attr="alt:cap.bedroom">
+              <span class="gallery__caption" data-i18n="cap.bedroom">Bedroom with double bed</span>
             </button>
           </li>
           <li class="gallery__item">
             <button class="gallery__btn" type="button" data-gallery-index="1"
-                    data-full="assets/images/placeholder.svg"
-                    data-caption-key="cap.bedroom">
-              <!-- SWAP: assets/images/bedroom.webp -->
-              <img class="gallery__img" loading="lazy" decoding="async" width="800" height="600"
-                   src="assets/images/placeholder.svg"
-                   alt="Bedroom" data-i18n-attr="alt:cap.bedroom">
-              <span class="gallery__caption" data-i18n="cap.bedroom">Bedroom</span>
+                    data-full="assets/images/living-room.avif"
+                    data-caption-key="cap.living">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
+                   src="assets/images/living-room.avif"
+                   alt="Living room with sofa" data-i18n-attr="alt:cap.living">
+              <span class="gallery__caption" data-i18n="cap.living">Living room with sofa</span>
             </button>
           </li>
           <li class="gallery__item">
             <button class="gallery__btn" type="button" data-gallery-index="2"
-                    data-full="assets/images/placeholder.svg"
+                    data-full="assets/images/kitchen.avif"
                     data-caption-key="cap.kitchen">
-              <!-- SWAP: assets/images/kitchen.webp -->
-              <img class="gallery__img" loading="lazy" decoding="async" width="800" height="600"
-                   src="assets/images/placeholder.svg"
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1080"
+                   src="assets/images/kitchen.avif"
                    alt="Fully equipped kitchen" data-i18n-attr="alt:cap.kitchen">
               <span class="gallery__caption" data-i18n="cap.kitchen">Fully equipped kitchen</span>
             </button>
           </li>
           <li class="gallery__item">
             <button class="gallery__btn" type="button" data-gallery-index="3"
-                    data-full="assets/images/placeholder.svg"
-                    data-caption-key="cap.balcony">
-              <!-- SWAP: assets/images/balcony-view.webp -->
-              <img class="gallery__img" loading="lazy" decoding="async" width="800" height="600"
-                   src="assets/images/placeholder.svg"
-                   alt="Balcony view over Chorio" data-i18n-attr="alt:cap.balcony">
-              <span class="gallery__caption" data-i18n="cap.balcony">Balcony view over Chorio</span>
+                    data-full="assets/images/bathroom.avif"
+                    data-caption-key="cap.bath">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
+                   src="assets/images/bathroom.avif"
+                   alt="Bathroom with shower" data-i18n-attr="alt:cap.bath">
+              <span class="gallery__caption" data-i18n="cap.bath">Bathroom with shower</span>
             </button>
           </li>
           <li class="gallery__item">
             <button class="gallery__btn" type="button" data-gallery-index="4"
-                    data-full="assets/images/placeholder.svg"
-                    data-caption-key="cap.streets">
-              <!-- SWAP: assets/images/chorio-streets.webp -->
-              <img class="gallery__img" loading="lazy" decoding="async" width="800" height="600"
-                   src="assets/images/placeholder.svg"
-                   alt="The alleys of Chorio" data-i18n-attr="alt:cap.streets">
-              <span class="gallery__caption" data-i18n="cap.streets">The alleys of Chorio</span>
+                    data-full="assets/images/house-alley.avif"
+                    data-caption-key="cap.house">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
+                   src="assets/images/house-alley.avif"
+                   alt="The house on a Chorio alley" data-i18n-attr="alt:cap.house">
+              <span class="gallery__caption" data-i18n="cap.house">The house on a Chorio alley</span>
+            </button>
+          </li>
+          <li class="gallery__item gallery__item--extra">
+            <button class="gallery__btn" type="button" data-gallery-index="5"
+                    data-full="assets/images/sofa-bed.avif"
+                    data-caption-key="cap.sofabed">
+              <img class="gallery__img" loading="lazy" decoding="async" width="1440" height="1920"
+                   src="assets/images/sofa-bed.avif"
+                   alt="Sofa bed for a third guest" data-i18n-attr="alt:cap.sofabed">
+              <span class="gallery__caption" data-i18n="cap.sofabed">Sofa bed for a third guest</span>
             </button>
           </li>
         </ul>
