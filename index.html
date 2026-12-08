@@ -47,7 +47,7 @@
       "addressRegion": "Cyclades",
       "addressCountry": "GR"
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": 36.7925, "longitude": 24.5750 },
+    "geo": { "@type": "GeoCoordinates", "latitude": 36.793376, "longitude": 24.574124 },
     "numberOfRooms": 1,
     "petsAllowed": false,
     "identifier": { "@type": "PropertyValue", "name": "AMA", "value": "00000793734" },
@@ -100,6 +100,7 @@
     <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
     <symbol id="i-castle" viewBox="0 0 24 24"><path d="M4 21V8h3v2h2.5V8h5v2H17V8h3v13H4z"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/></symbol>
     <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c1.7 0 1.7-1.5 3.3-1.5S7 9 8.7 9s1.7-1.5 3.3-1.5S13.7 9 15.3 9s1.7-1.5 3.4-1.5S20.3 9 22 9M2 14c1.7 0 1.7-1.5 3.3-1.5S7 14 8.7 14s1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5S20.3 14 22 14M2 19c1.7 0 1.7-1.5 3.3-1.5S7 19 8.7 19s1.7-1.5 3.3-1.5 1.7 1.5 3.3 1.5 1.7-1.5 3.4-1.5S20.3 19 22 19"/></symbol>
+    <symbol id="i-rock" viewBox="0 0 24 24"><path d="M3 10c0-3 4-5.5 9-5.5s9 2.5 9 5.5c0 1.2-1.5 1.8-4 1.8H7c-2.5 0-4-.6-4-1.8z"/><path d="M10 11.8l-.6 5.7M14 11.8l.6 5.7M3 21h18M6 21l3.4-3.5h5.2L18 21"/></symbol>
     <symbol id="i-square" viewBox="0 0 24 24"><path d="M3 21h18M5 21V11l7-6 7 6v10"/><path d="M9.5 21v-5h5v5"/></symbol>
   </svg>
 
@@ -118,7 +119,6 @@
           <li><a class="nav__link" href="#house" data-i18n="nav.house">The House</a></li>
           <li><a class="nav__link" href="#amenities" data-i18n="nav.amenities">Amenities</a></li>
           <li><a class="nav__link" href="#location" data-i18n="nav.location">Location</a></li>
-          <li><a class="nav__link" href="#host" data-i18n="nav.host">Host</a></li>
         </ul>
         <a class="btn btn--primary nav__drawer-cta" href="#booking" data-i18n="nav.book">Book Direct</a>
       </nav>
@@ -458,10 +458,17 @@
               </button>
             </li>
             <li>
+              <button class="place" type="button" data-place="aliki">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
+                <span class="place__name" data-i18n="poi.aliki">Aliki Beach</span>
+                <span class="place__dist" data-i18n="poi.aliki.d">~3 km · 6 min drive</span>
+              </button>
+            </li>
+            <li>
               <button class="place" type="button" data-place="bonatsa">
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
                 <span class="place__name" data-i18n="poi.bonatsa">Bonatsa Beach</span>
-                <span class="place__dist" data-i18n="poi.bonatsa.d">~2.5 km · 5 min drive</span>
+                <span class="place__dist" data-i18n="poi.bonatsa.d">~4 km · 8 min drive</span>
               </button>
             </li>
             <li>
@@ -469,6 +476,13 @@
                 <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-wave"/></svg></span>
                 <span class="place__name" data-i18n="poi.prassa">Prassa Beach</span>
                 <span class="place__dist" data-i18n="poi.prassa.d">~6 km · 12 min drive</span>
+              </button>
+            </li>
+            <li>
+              <button class="place" type="button" data-place="skiadi">
+                <span class="place__icon"><svg class="icon" aria-hidden="true"><use href="#i-rock"/></svg></span>
+                <span class="place__name" data-i18n="poi.skiadi">Skiadi Rock</span>
+                <span class="place__dist" data-i18n="poi.skiadi.d">~3.5 km · ~1 h hike</span>
               </button>
             </li>
             <li class="places__note" data-i18n="loc.note">Distances and times are approximate.</li>

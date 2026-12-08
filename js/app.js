@@ -16,7 +16,7 @@
     maxNights: 60,
     storageKey: 'floras-lang',
     map: {
-      center: [36.7925, 24.5750],
+      center: [36.793376, 24.574124],
       /* CARTO Voyager tiles need a free API key (no account; request one at
          https://carto.com/basemaps/apikey — free up to 1M tiles/month for businesses).
          Paste it here. Without a key, CARTO serves "API KEY REQUIRED" tiles,
@@ -29,12 +29,14 @@
     },
     // Approximate coordinates — adjust if you want pixel-perfect pins.
     places: {
-      home:    { latlng: [36.7925, 24.5750], zoom: 17 },
-      square:  { latlng: [36.7921, 24.5741], zoom: 17 },
-      kastro:  { latlng: [36.7934, 24.5743], zoom: 17 },
-      psathi:  { latlng: [36.7866, 24.5826], zoom: 15 },
-      bonatsa: { latlng: [36.7782, 24.5668], zoom: 15 },
-      prassa:  { latlng: [36.8178, 24.5962], zoom: 15 }
+      home:    { latlng: [36.793376, 24.574124], zoom: 17 },
+      square:  { latlng: [36.792554, 24.574678], zoom: 17 },
+      kastro:  { latlng: [36.791928, 24.574627], zoom: 17 },
+      psathi:  { latlng: [36.7853, 24.5805], zoom: 15 },
+      aliki:   { latlng: [36.777738, 24.557172], zoom: 15 },
+      bonatsa: { latlng: [36.776417, 24.550769], zoom: 15 },
+      prassa:  { latlng: [36.824631, 24.600098], zoom: 15 },
+      skiadi:  { latlng: [36.808956, 24.539878], zoom: 15 }
     }
   };
 
@@ -155,10 +157,14 @@
       'poi.kastro.d': '3 min walk',
       'poi.psathi': 'Psathi Port',
       'poi.psathi.d': '~1 km · 15 min walk',
+      'poi.aliki': 'Aliki Beach',
+      'poi.aliki.d': '~3 km · 6 min drive',
       'poi.bonatsa': 'Bonatsa Beach',
-      'poi.bonatsa.d': '~2.5 km · 5 min drive',
+      'poi.bonatsa.d': '~4 km · 8 min drive',
       'poi.prassa': 'Prassa Beach',
       'poi.prassa.d': '~6 km · 12 min drive',
+      'poi.skiadi': 'Skiadi Rock',
+      'poi.skiadi.d': '~3.5 km · ~1 h hike',
 
       'host.eyebrow': 'Your Host',
       'host.title': 'Meet Flora Ninou',
@@ -300,10 +306,14 @@
       'poi.kastro.d': '3΄ με τα πόδια',
       'poi.psathi': 'Λιμάνι Ψάθης',
       'poi.psathi.d': '~1 χλμ. · 15΄ με τα πόδια',
+      'poi.aliki': 'Παραλία Αλυκή',
+      'poi.aliki.d': '~3 χλμ. · 6΄ με αυτοκίνητο',
       'poi.bonatsa': 'Παραλία Μπονάτσα',
-      'poi.bonatsa.d': '~2,5 χλμ. · 5΄ με αυτοκίνητο',
+      'poi.bonatsa.d': '~4 χλμ. · 8΄ με αυτοκίνητο',
       'poi.prassa': 'Παραλία Πράσσα',
       'poi.prassa.d': '~6 χλμ. · 12΄ με αυτοκίνητο',
+      'poi.skiadi': 'Βράχος Σκιάδι',
+      'poi.skiadi.d': '~3,5 χλμ. · ~1 ώρα πεζοπορία',
 
       'host.eyebrow': 'Η οικοδέσποινά σας',
       'host.title': 'Γνωρίστε τη Φλώρα Νίνου',
